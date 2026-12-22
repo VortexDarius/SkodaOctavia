@@ -1,0 +1,73 @@
+/* extra.css · poze, galerie, quiz, mașina timpului și finisaje */
+/* antet, titluri, fundal de planșă */
+.top-row .theme-btn{margin-left:auto}
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+.hero,.gen-head{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--line)}
+.sec h2::before{content:"";display:inline-block;width:.34em;height:.72em;background:var(--orange);transform:skewX(-16deg);margin-right:.4em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3rem);align-items:center}
+.hero-grid h1{font-size:clamp(3rem,8vw,5.6rem)}
+@media (max-width:56rem){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero .wrap,.gen-head .wrap{animation:rise .6s ease-out both}
+@keyframes rise{from{transform:translateY(12px);opacity:.4}to{transform:none;opacity:1}}
+
+/* cadre foto: desenul rămâne până se încarcă poza */
+.photo{margin:0;min-width:0}
+.photo-box{position:relative;aspect-ratio:3/2;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.photo-box>[data-mini]{width:88%}
+.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo figcaption{font-size:.78rem;color:var(--ink-3);margin-top:.35rem;line-height:1.4;min-height:1.1em}
+.hero .photo-box{border:0;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);background:var(--surface)}
+
+/* carduri */
+.gen-card{border-radius:8px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.gen-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px -18px rgba(0,0,0,.5)}
+.gen-card .thumb{aspect-ratio:3/2;max-width:100%;position:relative;overflow:hidden;border-radius:4px;background:var(--surface-2);display:grid;place-items:center;margin:.3rem 0}
+.gen-card .thumb [data-mini]{width:92%;margin:0}
+.gen-card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stat{border-top:3px solid var(--green)}
+
+/* galerie */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:1rem}
+.gallery button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);cursor:zoom-in;aspect-ratio:3/2}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.gallery button:hover img{transform:scale(1.05)}
+.gallery-fallback{background:var(--surface);border:1px dashed var(--axis);border-radius:6px;padding:1rem 1.2rem}
+.gallery-fallback ul{margin:0;padding-left:1.1rem}
+.credit{font-size:.78rem;color:var(--ink-3);margin:.35rem 0 0;line-height:1.4}
+dialog.lb{border:0;padding:0;background:#0a0f0c;color:#eef3f0;width:min(72rem,calc(100% - 24px));max-width:none;border-radius:8px}
+dialog.lb::backdrop{background:rgba(4,8,6,.88)}
+.lb img{display:block;width:100%;max-height:74vh;object-fit:contain}
+.lb-bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.7rem .9rem}
+.lb-bar p{margin:0;flex:1 1 14rem;font-size:.85rem;line-height:1.4}
+.lb a{color:#62d3a9}
+.lb button{font:600 1rem var(--f-body);background:transparent;color:inherit;border:1px solid #3d4e46;border-radius:4px;padding:.45rem .85rem;cursor:pointer}
+
+/* mașina timpului */
+.tm{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(1rem,3vw,1.8rem)}
+.tm input[type=range]{width:100%;accent-color:var(--orange);margin:.6rem 0 0;height:2rem;cursor:pointer}
+.tm-years{display:flex;justify-content:space-between;font:700 1.1rem var(--f-disp);color:var(--ink-3)}
+.tm-name{font:700 clamp(1.8rem,4vw,2.6rem)/1 var(--f-disp);margin:0 0 .6rem}
+.tm .delta{margin-top:1rem}
+
+/* quiz */
+.quiz{max-width:42rem;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:6px;padding:clamp(1rem,3vw,1.8rem)}
+.quiz h2::before{display:none}
+.quiz h2{font-size:1.7rem}
+.quiz .opts{display:grid;gap:.6rem;margin:1rem 0}
+.quiz .opts button{font:600 1rem var(--f-body);text-align:left;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--ink);cursor:pointer}
+.quiz .opts button:hover:not(:disabled){border-color:var(--green)}
+.quiz .opts button:disabled{cursor:default}
+.quiz .opts button.ok{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.quiz .opts button.no{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.quiz-meta{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--ink-3)}
+
+/* motoare */
+.eng{min-width:34rem;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+.eng th,.eng td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.35}
+.eng thead th{font:600 .72rem var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.eng tbody th{font-weight:600}
+.eng .pw{width:38%;white-space:nowrap}
+.eng .pw i{display:inline-block;height:12px;border-radius:0 4px 4px 0;background:var(--green);margin-right:.5rem;vertical-align:-1px}
+.eng tr[data-fuel="diesel"] .pw i{background:var(--orange)}
+.eng tr[data-fuel="alt"] .pw i{background:var(--ink-3)}
+.eng-filter{margin-bottom:.4rem}
